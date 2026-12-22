@@ -2,7 +2,6 @@ package vn.thanhbom.voice
 
 import android.content.Context
 import android.content.Intent
-import android.content.pm.PackageManager
 import android.media.AudioManager
 import android.net.Uri
 import java.text.Normalizer
@@ -103,7 +102,9 @@ class VoiceCommandHandler(private val ctx: Context) {
 
         // 6. Mở app bất kỳ: "mở [tên app]"
         if (norm.startsWith("mo ") || norm.startsWith("bat ") || norm.startsWith("chay ")) {
-            val appNameRaw = text.replaceFirst(Regex("^(mở|mo|bật|bat|chạy|chay)\s+", RegexOption.IGNORE_CASE), "").trim()
+            val appNameRaw = text.replaceFirst(
+                Regex("""^(mở|mo|bật|bat|chạy|chay)\s+""", RegexOption.IGNORE_CASE), ""
+            ).trim()
             val found = findAndLaunchApp(appNameRaw)
             if (found != null) {
                 return "Đã mở $found"
@@ -111,20 +112,21 @@ class VoiceCommandHandler(private val ctx: Context) {
             return "Không tìm thấy ứng dụng: $appNameRaw"
         }
 
-        // Mặc định nếu không khớp từ khóa nào thì tìm nhanh trên YouTube nếu ngắn
         return "Chưa hiểu lệnh: \"$text\". Hãy thử: Mở YouTube, Tìm nhạc trên YouTube, Tăng âm lượng, Đổi app..."
     }
 
     private fun extractYoutubeQuery(raw: String, norm: String): String? {
         if (norm.contains("tren youtube") || norm.contains("youtube ")) {
             val q = raw
-                .replace(Regex("^(tìm kiếm|tìm|tim kiem|tim|mở|mo)\s+", RegexOption.IGNORE_CASE), "")
-                .replace(Regex("\s*(trên youtube|tren youtube|youtube)\s*", RegexOption.IGNORE_CASE), " ")
+                .replace(Regex("""^(tìm kiếm|tìm|tim kiem|tim|mở|mo)\s+""", RegexOption.IGNORE_CASE), "")
+                .replace(Regex("""\s*(trên youtube|tren youtube|youtube)\s*""", RegexOption.IGNORE_CASE), " ")
                 .trim()
             if (q.isNotEmpty()) return q
         }
         if (norm.startsWith("mo bai ") || norm.startsWith("phat bai ") || norm.startsWith("nghe bai ") || norm.startsWith("mo nhac ")) {
-            val q = raw.replaceFirst(Regex("^(mở bài|mo bai|phát bài|phat bai|nghe bài|nghe bai|mở nhạc|mo nhac)\s+", RegexOption.IGNORE_CASE), "").trim()
+            val q = raw.replaceFirst(
+                Regex("""^(mở bài|mo bai|phát bài|phat bai|nghe bài|nghe bai|mở nhạc|mo nhac)\s+""", RegexOption.IGNORE_CASE), ""
+            ).trim()
             if (q.isNotEmpty()) return q
         }
         return null
@@ -132,11 +134,15 @@ class VoiceCommandHandler(private val ctx: Context) {
 
     private fun extractGoogleQuery(raw: String, norm: String): String? {
         if (norm.startsWith("tim google ") || norm.startsWith("tim tren google ") || norm.startsWith("google ")) {
-            val q = raw.replaceFirst(Regex("^(tìm trên google|tim tren google|tìm google|tim google|google)\s+", RegexOption.IGNORE_CASE), "").trim()
+            val q = raw.replaceFirst(
+                Regex("""^(tìm trên google|tim tren google|tìm google|tim google|google)\s+""", RegexOption.IGNORE_CASE), ""
+            ).trim()
             if (q.isNotEmpty()) return q
         }
         if (norm.startsWith("tim kiem ") || norm.startsWith("tim ")) {
-            val q = raw.replaceFirst(Regex("^(tìm kiếm|tim kiem|tìm|tim)\s+", RegexOption.IGNORE_CASE), "").trim()
+            val q = raw.replaceFirst(
+                Regex("""^(tìm kiếm|tim kiem|tìm|tim)\s+""", RegexOption.IGNORE_CASE), ""
+            ).trim()
             if (q.isNotEmpty()) return q
         }
         return null
@@ -241,11 +247,11 @@ class VoiceCommandHandler(private val ctx: Context) {
 
     private fun normalize(input: String): String {
         val n = Normalizer.normalize(input.lowercase(Locale.getDefault()), Normalizer.Form.NFD)
-        return n.replace(Regex("\p{InCombiningDiacriticalMarks}+"), "")
+        return n.replace(Regex("""\p{InCombiningDiacriticalMarks}+"""), "")
             .replace("đ", "d")
             .replace("Đ", "d")
-            .replace(Regex("[^a-z0-9\s]"), " ")
-            .replace(Regex("\s+"), " ")
+            .replace(Regex("""[^a-z0-9\s]"""), " ")
+            .replace(Regex("""\s+"""), " ")
             .trim()
     }
 }
