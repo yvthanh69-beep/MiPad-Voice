@@ -44,7 +44,7 @@ class MainActivity : AppCompatActivity() {
         }
 
         val subtitle = TextView(this).apply {
-            text = "Chế độ chạy nền liên tục · Không cần mở lại app"
+            text = "Chế độ chạy nền liên tục · Điều khiển thông minh mọi ứng dụng"
             textSize = 13f
             setTextColor(Color.parseColor("#94A3B8"))
             gravity = Gravity.CENTER
@@ -91,10 +91,26 @@ class MainActivity : AppCompatActivity() {
         }
 
         val guideTv = TextView(this).apply {
-            text = "CÁCH DÙNG CHẠY NỀN:\n" +
-                    "1. Bấm bật nút tròn phía trên để kích hoạt lắng nghe nền.\n" +
-                    "2. Thoát ra màn hình chính hoặc mở YouTube/Chrome.\n" +
-                    "3. Cứ nói trực tiếp câu lệnh: \"Mở YouTube\", \"Tìm [tên] trên YouTube\", \"Tăng/giảm âm lượng\", \"Đóng app\", \"Đổi app\", \"Quay lại\"."
+            text = "DANH SÁCH CÂU LỆNH (CHẠY NỀN TRÊN MỌI APP):\n\n" +
+                    "1. Điều khiển thông minh mọi ứng dụng:\n" +
+                    "• \"Bấm [tên nút/chữ]\" (vd: Bấm Đăng ký, Bấm Bỏ qua)\n" +
+                    "• \"Nhập [nội dung]\" (gõ vào ô đang chọn)\n" +
+                    "• \"Cuộn xuống\" / \"Cuộn lên\" / \"Vuốt trái\" / \"Vuốt phải\"\n\n" +
+                    "2. Mở ứng dụng & tìm kiếm:\n" +
+                    "• \"Mở YouTube\" / \"Mở [tên app bất kỳ]\"\n" +
+                    "• \"Tìm [từ khóa] trên YouTube\" / \"Mở bài [tên]\"\n" +
+                    "• \"Tìm Google [từ khóa]\"\n\n" +
+                    "3. Media & âm lượng:\n" +
+                    "• \"Tạm dừng\" / \"Tiếp tục\" / \"Bài tiếp\" / \"Bài trước\"\n" +
+                    "• \"Tăng âm lượng\" / \"Giảm âm lượng\" / \"Tắt tiếng\" / \"Bật tiếng\"\n\n" +
+                    "4. Điều hướng & hệ thống:\n" +
+                    "• \"Đóng app\" / \"Về màn hình chính\" / \"Quay lại\"\n" +
+                    "• \"Đổi app\" / \"Đổi app trước\" / \"Đa nhiệm\"\n" +
+                    "• \"Mở thông báo\" / \"Cài đặt nhanh\"\n" +
+                    "• \"Chụp màn hình\" / \"Khóa màn hình\"\n\n" +
+                    "5. Tiện ích nhanh:\n" +
+                    "• \"Mở Wi-Fi\" / \"Mở Bluetooth\" / \"Mở Cài đặt\"\n" +
+                    "• \"Hẹn giờ [số] phút\""
             textSize = 13f
             setTextColor(Color.parseColor("#CBD5E1"))
             setPadding((16 * d).toInt(), (14 * d).toInt(), (16 * d).toInt(), (14 * d).toInt())
